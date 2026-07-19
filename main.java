@@ -2,28 +2,26 @@ import javax.rmi.CORBA.Tie;
 
 public class main {
     public static void main(String[] args) {
-        // 1. Instanciación de objetos a partir de la clase Tienda.
-        Panaderia donaChocolate = new Panaderia("Donas de chocolate", 15.00, 50);
-        Panaderia empanadaPina = new Panaderia("Empanadas de piña", 10.00, 30);
-        Panaderia conchaVainilla = new Panaderia("Conchas de vainilla", 8.00, 20);
+        // 1. Instanciación de objetos usando las Clases Derivadas
+        PanDulce concha = new PanDulce("Concha de vainilla", 15.00, 50, true);
+        Bebida frappe = new Bebida("Frappé de moka", 45, 10, "Grande");
+        
 
-        // 2. Prueba de los métodos creados.
-        System.out.println("Estado inicial del inventario:");
-        donaChocolate.mostrarInfo();
-        conchaVainilla.mostrarInfo();
+        // 2. Probando la sobrescritura de métodos (mostrarInfo actualizado)
+        System.out.println("Estado inicial:");
+        concha.mostrarInfo();
+        frappe.mostrarInfo();
 
         System.out.println("\nRealizando ventas y movimientos...");
 
-        // Ejecutando el método vender
-        donaChocolate.vender(5);
-        conchaVainilla.vender(25);  // Esto debe lanzar el error programado por falta de inventario.
+        // 3. Probando métodos heredados de la clase padre (vender y reabastecer)
+        System.out.println("\nRealizando ventas. . .");
+        concha.vender(2); // Este método viene de Panaderia.java
+        frappe.vender(1); // Este método viene de Panaderia.java
 
-        // Ejecutando el método reabastecer
-        conchaVainilla.reabastecer(10);
-        conchaVainilla.vender(25);  // Ahora sí se podrá realizar la venta.
-
-        System.out.println("\nEstado final del inventario:");
-        donaChocolate.mostrarInfo();
-        conchaVainilla.mostrarInfo();
+        // 4. Probando métodos exclusivos de las clases hijas
+        System.out.println("\nAcciones específicas:"); 
+        concha.calentarEnHorno(); // Exclusivo de PanDulce
+        frappe.agregarHielo(); // Exclusivo de Bebida
     }
 }

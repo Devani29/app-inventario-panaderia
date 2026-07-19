@@ -1,9 +1,9 @@
-// Clase principal que representa un producto en el inventario. 
+// Clase padre 
 public class Panaderia {
-    // 1. Declaración de atributos (características del objeto)
-    private String nombre;
-    private double precio;
-    private int cantidadInventario;
+    // 1. Cambiamos 'private' por 'protected' para permitir la herencia en las subclases
+    protected String nombre;
+    protected double precio;
+    protected int cantidadInventario;
 
     // 2. Implementación del Constructor.
     // El constructor iniciliza el objeto cuando se instancia.
@@ -13,8 +13,6 @@ public class Panaderia {
         this.cantidadInventario = cantidadInventario;
     }
 
-    // 3. Uso de métodos
-    // Método para simular la venta de una panadería y reducir el inventario. 
     public void vender(int cantidadVendida) {
         if (cantidadVendida <= cantidadInventario) {
             cantidadInventario -= cantidadVendida;
@@ -24,13 +22,12 @@ public class Panaderia {
         }
     }
 
-    // Método para agregar más unidades al inventario.
     public void reabastecer(int cantidadAgregada) {
         cantidadInventario += cantidadAgregada;
         System.out.println("Se han agregado " + cantidadAgregada + " unidades de " + nombre);
     }
 
-    // Método para mostrar la información actual del objeto.
+    // Método que será sobrescrito (Overridden) en las clases hijas.
     public void mostrarInfo() {
         System.out.println("---Información de la Tienda ---");
         System.out.println("Nombre: " + nombre);
